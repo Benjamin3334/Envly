@@ -6,6 +6,8 @@ Paste your `.env` and your `.env.example` (or a production file). Envly shows ex
 
 **Nothing leaves your browser.** Envly runs entirely in the tab. Your values are never sent anywhere, stored, or even shown in the results.
 
+<img width="941" height="479" alt="image" src="https://github.com/user-attachments/assets/5b0d5fd5-2e6a-413d-893b-ba759c4f6999" />
+
 
 **Live demo:** _add your link here once the site is deployed_
 
