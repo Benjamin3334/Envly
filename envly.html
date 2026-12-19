@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Envly: env file checker</title>
+<meta name="claude:search" content="Envly is a browser-based env file checker. Paste your .env and your .env.example or production file to find missing, empty, duplicate and leaked variables. It also generates a clean .env.example. Everything runs locally in the tab. Similar to dotenv linters and secret scanners.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E8EEF0;--panel:#F7FAFA;--ink:#112230;--muted:#566874;--line:#C3D0D6;--ok:#17694F;--warn:#9A5B00;--bad:#B3261E;--btn:#112230;--btnt:#F7FAFA;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1820;--panel:#13232E;--ink:#E4EDF1;--muted:#8FA3AF;--line:#2A3F4C;--ok:#4FC79B;--warn:#E3A83B;--bad:#FF7B72;--btn:#E4EDF1;--btnt:#0D1820;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1820;--panel:#13232E;--ink:#E4EDF1;--muted:#8FA3AF;--line:#2A3F4C;--ok:#4FC79B;--warn:#E3A83B;--bad:#FF7B72;--btn:#E4EDF1;--btnt:#0D1820;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 20px 64px}
+header h1{font-size:clamp(34px,6vw,60px);line-height:1.02;font-weight:800;letter-spacing:-.03em;margin:0 0 14px;max-width:14ch}
+header p{margin:0;color:var(--muted);max-width:56ch}
+.brand{font-weight:800;margin-bottom:28px;display:flex;gap:10px;align-items:center}
+.brand i{width:22px;height:22px;border:2px solid var(--ink);border-radius:3px 3px 3px 12px;display:inline-block}
+.trust{margin-top:18px;font-size:14px;color:var(--ok);font-weight:600}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column}
+.pane label{padding:12px 14px;font-weight:600;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.pane label span{font-weight:400;color:var(--muted);font-size:13px}
+textarea{font:400 13px/1.6 "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);background:transparent;border:0;padding:14px;min-height:220px;resize:vertical;width:100%;outline:0}
+textarea:focus-visible{box-shadow:inset 0 0 0 2px var(--ink)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{font:600 15px "Bricolage Grotesque",system-ui,sans-serif;border-radius:4px;padding:10px 16px;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+button.p{background:var(--btn);color:var(--btnt)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#res{margin-top:36px}
+.head{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:18px}
+.head h2{margin:0;font-size:26px;letter-spacing:-.02em}
+.stamp{border:3px solid currentColor;border-radius:4px;padding:2px 12px;font-weight:800;font-size:20px;transform:rotate(-4deg);animation:st .25s ease-out}
+@keyframes st{from{transform:rotate(-10deg) scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.stamp{animation:none}}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.tbl{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.r{display:grid;grid-template-columns:minmax(160px,2fr) 1fr 1fr minmax(170px,1.6fr);gap:12px;padding:10px 14px;border-top:1px solid var(--line);align-items:center;min-width:620px}
+.r:first-child{border-top:0;color:var(--muted);font-size:13px;font-weight:600}
+.k{font:500 13px "IBM Plex Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+.v{font-weight:600;font-size:14px}
+.note{margin:14px 0 0;font-size:14px;color:var(--muted)}
+.out{margin-top:28px}
+.out textarea{background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:150px}
+.empty{color:var(--muted);padding:22px;border:1px dashed var(--line);border-radius:6px}
+footer{margin-top:48px;color:var(--muted);font-size:13px}
+@media (max-width:720px){.panes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><i></i>Envly</div>
+<h1>Your env files, reconciled.</h1>
+<p>Paste your <code>.env</code> and your <code>.env.example</code> (or a production file). Find missing, empty, duplicate and leaked variables before they break a deploy.</p>
+<div class="trust">Nothing leaves this tab. Checking runs locally, and values are never displayed or sent anywhere.</div>
+</header>
+
+<div class="panes">
+<div class="pane"><label for="L">Local file <span>.env</span></label><textarea id="L" spellcheck="false" placeholder="DATABASE_URL=postgres://...&#10;API_KEY=..."></textarea></div>
+<div class="pane"><label for="R">Reference file <span>.env.example or production</span></label><textarea id="R" spellcheck="false" placeholder="DATABASE_URL=&#10;API_KEY="></textarea></div>
+</div>
+<div class="bar"><button class="p" id="go">Check files</button><button id="demo">Load a sample</button><button id="clr">Clear</button></div>
+
+<section id="res" aria-live="polite"></section>
+<footer>Envly checks key names and value patterns in your browser. It is not a replacement for scanning your git history.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function parse(t){const m=new Map(),dups=[],L=t.replace(/\r/g,'').split('\n');
+for(let i=0;i<L.length;i++){const l=L[i].trim();if(!l||l[0]==='#')continue;
+const r=l.match(/^(?:export\s+)?([A-Za-z_][A-Za-z0-9_.]*)\s*=\s*(.*)$/);if(!r)continue;
+let v=r[2];const q=v[0];
+if((q==='"'||q==="'")&&!(v.length>1&&v.endsWith(q))){while(i+1<L.length){v+='\n'+L[++i];if(L[i].trimEnd().endsWith(q))break}}
+v=(q==='"'||q==="'")?v.slice(1,v.lastIndexOf(q)):v.replace(/\s+#.*$/,'').trim();
+if(m.has(r[1]))dups.push(r[1]);m.set(r[1],v)}
+return{m,dups}}
+const P=[['AWS access key',/AKIA[0-9A-Z]{16}/],['Stripe live key',/sk_live_[0-9a-zA-Z]{16,}/],['GitHub token',/gh[pousr]_[A-Za-z0-9]{30,}/],['Anthropic key',/sk-ant-[A-Za-z0-9_-]{20,}/],['OpenAI key',/sk-(?:proj-)?[A-Za-z0-9_-]{20,}/],['Slack token',/xox[baprs]-[A-Za-z0-9-]{10,}/],['Google API key',/AIza[0-9A-Za-z_-]{35}/],['Private key',/-----BEGIN [A-Z ]*PRIVATE KEY-----/],['Database URL with password',/[a-z]+:\/\/[^\s:@\/]+:[^\s@\/]+@/i]];
+const SK=/(KEY|SECRET|TOKEN|PASS|PWD)/i,PH=/(your|example|change|xxx|placeholder|<|todo|\*\*\*)/i;
+function scan(map,strict){const o=[];for(const[k,v]of map){if(!v)continue;const h=P.find(p=>p[1].test(v));
+if(h)o.push([k,h[0]]);else if(strict&&SK.test(k)&&v.length>=12&&!PH.test(v))o.push([k,'Real-looking value'])}return o}
+function mk(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function row(cells,cls){const r=mk('div','r');cells.forEach((c,i)=>r.appendChild(mk('div',i==0&&!cls?'k':(i==3&&cls?'v '+cls:'v'+(i==3?'':'')),c)));return r}
+function run(){const A=$('L').value,B=$('R').value,res=$('res');res.textContent='';
+if(!A.trim()&&!B.trim()){res.appendChild(mk('div','empty','Paste two env files above, then check them. Or load a sample to see how it works.'));return}
+const a=parse(A),b=parse(B),keys=[...new Set([...a.m.keys(),...b.m.keys()])];
+let bad=0,warn=0;const tbl=mk('div','tbl');
+const h=mk('div','r');['Variable','Local','Reference','Result'].forEach(x=>h.appendChild(mk('div',null,x)));tbl.appendChild(h);
+const st=v=>v===undefined?'Not set':v===''?'Empty':'Set';
+for(const k of keys){const x=a.m.get(k),y=b.m.get(k);let c,t;
+if(x!==undefined&&y!==undefined){if(x===''){c='warn';t='Empty locally';warn++}else{c='ok';t='Matches'}}
+else if(x!==undefined){c='warn';t='Missing in reference';warn++}
+else{c='bad';t='Missing locally';bad++}
+const r=mk('div','r');r.appendChild(mk('div','k',k));r.appendChild(mk('div','v',st(x)));r.appendChild(mk('div','v',st(y)));r.appendChild(mk('div','v '+c,t));tbl.appendChild(r)}
+const dups=[...new Set([...a.dups.map(k=>k+' (local)'),...b.dups.map(k=>k+' (reference)')])];
+const leaks=scan(b.m,true),lsec=scan(a.m,false);
+bad+=leaks.length;warn+=dups.length;
+const n=bad+warn,head=mk('div','head');
+const sc=bad?'bad':warn?'warn':'ok';
+head.appendChild(mk('h2',null,n?n+(n==1?' thing':' things')+' to look at':'All clear'));
+head.appendChild(mk('div','stamp '+sc,bad?'Fix':warn?'Review':'Clear'));
+res.appendChild(head);
+if(keys.length)res.appendChild(tbl);
+if(leaks.length){const d=mk('div','note bad','Possible secrets in the reference file: '+leaks.map(l=>l[0]+' ('+l[1]+')').join(', ')+'. Reference files are usually committed, so replace these with blank or placeholder values and rotate the real ones.');res.appendChild(d)}
+if(dups.length)res.appendChild(mk('div','note warn','Duplicate variables, where the last value wins: '+dups.join(', ')+'.'));
+if(lsec.length)res.appendChild(mk('div','note','Your local file holds '+lsec.length+' secret'+(lsec.length>1?'s':'')+' ('+lsec.map(l=>l[0]).join(', ')+'). That is expected, but make sure .env is listed in .gitignore.'));
+if(a.m.size){const ex=A.replace(/\r/g,'').split('\n').map(l=>l.replace(/^(\s*(?:export\s+)?[A-Za-z_][A-Za-z0-9_.]*\s*=).*/,'$1')).join('\n');
+const o=mk('div','out');o.appendChild(mk('h2',null,'Generated .env.example'));
+const ta=mk('textarea');ta.readOnly=true;ta.value=ex;ta.setAttribute('aria-label','Generated .env.example');o.appendChild(ta);
+const bar=mk('div','bar');const cb=mk('button','p','Copy .env.example');
+cb.onclick=async()=>{try{await navigator.clipboard.writeText(ex)}catch(e){ta.select();document.execCommand('copy')}cb.textContent='Copied';setTimeout(()=>cb.textContent='Copy .env.example',1500)};
+bar.appendChild(cb);o.appendChild(bar);res.appendChild(o)}}
+$('go').onclick=run;
+$('clr').onclick=()=>{$('L').value='';$('R').value='';run()};
+$('demo').onclick=()=>{
+$('L').value='# Database\nDATABASE_URL=postgres://app:hunter2pass@localhost:5432/app\nSTRIPE_SECRET=sk_live_FAKEFAKE12345678\nAPI_URL=http://localhost:3000\nSENTRY_DSN=\nNEW_FEATURE_FLAG=true\nAPI_URL=http://localhost:4000';
+$('R').value='DATABASE_URL=\nSTRIPE_SECRET=\nAPI_URL=\nSENTRY_DSN=\nREDIS_URL=\nJWT_SECRET=a8f3k29dls0qpz71xc';run()};
+run();
+</script>
+</body>
+</html>
