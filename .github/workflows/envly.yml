@@ -16,4 +16,4 @@ jobs:
           scan-history: true
           # SECOND RUN ONLY: after you have seen the findings, remove the "#" below
           # to skip your demo files, then push again.
-          # ignore-paths: examples/,app.html,index.html
+           ignore-paths: examples/,app.html,index.html
