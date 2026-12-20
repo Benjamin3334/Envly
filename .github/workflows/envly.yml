@@ -9,11 +9,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0   # needed so the history scan can see every commit
+          fetch-depth: 0
 
       - uses: Benjamin3334/envly-action@v1
         with:
           scan-history: true
-          # SECOND RUN ONLY: after you have seen the findings, remove the "#" below
-          # to skip your demo files, then push again.
-           ignore-paths: examples/,app.html,index.html
+          ignore-paths: examples/,app.html,index.html
+          
