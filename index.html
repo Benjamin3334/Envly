@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Envly: your env files, reconciled</title>
-<meta name="description" content="Envly compares your .env and .env.example in the browser and catches missing, empty, duplicate and leaked variables before you deploy.">
+<meta name="description" content="Envly checks your env files and git history for missing, empty, duplicate and leaked secrets. Free web checker and CLI, plus a one-time purchase Windows app.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -102,6 +102,23 @@ nav.sc{-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26p
 .term i{font-style:normal}.term .g{color:#4FC79B}.term .y{color:#E3A83B}.term .r{color:#FF7B72}.term .m{color:#8FA3AF}
 .cp{font:500 12px "IBM Plex Mono",ui-monospace,monospace;padding:4px 10px;background:transparent;color:#E4EDF1;border:1px solid rgba(228,237,241,.3);border-radius:4px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.orbs i,.mock{translate:none}}
+.shot{margin:0 0 20px;padding:10px;border-radius:10px}
+.shot img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line)}
+.plan .btn+.btn{margin-top:0}.plan .acts{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.cta{position:relative;z-index:5}
+.dl{position:relative;display:inline-block}
+.dlpill{display:inline-flex;align-items:stretch;border-radius:999px;background:var(--btn);color:var(--btnt);box-shadow:0 12px 28px -14px var(--gsh);transition:transform .2s}
+.dlpill:hover{transform:translateY(-2px)}
+.dlmain{display:flex;align-items:center;gap:12px;padding:13px 18px 13px 22px;color:inherit;text-decoration:none;font:600 16px "Bricolage Grotesque",system-ui,sans-serif;white-space:nowrap}
+.dlmain svg{width:20px;height:20px;fill:currentColor}
+.dlsep{width:1px;margin:11px 0;background:currentColor;opacity:.3}
+.dlmore{display:flex;align-items:center;background:none;border:0;color:inherit;padding:0 18px 0 14px;cursor:pointer;border-radius:0 999px 999px 0}
+.dlmore svg{width:20px;height:20px}.dlmore[aria-expanded="true"] svg{transform:rotate(180deg)}
+.dlmain:focus-visible,.dlmore:focus-visible{outline:2px solid var(--btnt);outline-offset:-4px;border-radius:999px}
+.dlmenu{position:absolute;left:0;top:calc(100% + 8px);min-width:100%;z-index:25;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 18px 40px -18px var(--gsh)}
+.dlmenu a{display:block;padding:9px 14px;border-radius:8px;text-decoration:none;white-space:nowrap;font-size:15px}.dlmenu a:hover{background:var(--line)}
+.plan .dl,.plan .dlpill{display:flex;width:100%}.plan .dlmain{flex:1;justify-content:center}
+.plan .dlmenu{position:static;margin-top:8px}
 </style>
 </head>
 <body>
@@ -112,14 +129,15 @@ nav.sc{-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26p
 <a class="logo" href="#top" aria-label="Envly home">
 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 3h22a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H11A8 8 0 0 1 3 21V5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9 19h14" stroke="var(--ok)" stroke-width="2.6" stroke-linecap="round"/></svg>
 Envly</a>
-<div class="links"><a href="#how">How it works</a><a href="#cli">CLI</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="btn p" href="app.html">Try it free</a></div>
+<div class="links"><a href="#how">How it works</a><a href="#cli">CLI</a><a href="#desktop">Desktop</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="btn p" href="app.html">Try it free</a></div>
 </nav>
 
 <header class="hero" id="top">
 <div>
 <h1>Your env files, reconciled.</h1>
 <p class="lead">Paste your <code>.env</code> and your <code>.env.example</code>. Envly shows what’s missing, empty, duplicated or leaked before it breaks your deploy.</p>
-<div class="cta"><a class="btn p" href="app.html">Check my files</a><a class="btn" href="#pricing">See pricing</a></div>
+<div class="cta"><a class="btn p" href="app.html">Check my files</a><div class="dl"><div class="dlpill"><a class="dlmain" href="https://github.com/Benjamin3334/envly-releases/releases/latest/download/Envly-Setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.4 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.6zM11.5 12.5H21V21l-9.5-1.3z"/></svg>Download for Windows</a><span class="dlsep" aria-hidden="true"></span><button class="dlmore" type="button" aria-label="More download options" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="dlmenu" hidden><a href="https://github.com/Benjamin3334/envly-releases/releases/latest/download/Envly-Setup.exe">Installer (.exe)</a><a href="https://github.com/Benjamin3334/envly-releases/releases/latest/download/Envly-Portable.exe">Portable (.exe, no install)</a><a href="https://github.com/Benjamin3334/envly-releases/releases">All versions and release notes</a></div></div></div>
 <div class="trust">Runs in your browser. Nothing is uploaded.</div>
 </div>
 <div class="mock" role="img" aria-label="Example Envly result listing four variables and their status">
@@ -162,6 +180,18 @@ Envly</a>
 </div>
 </section>
 
+<section id="desktop">
+<h2>Envly Desktop for Windows.</h2>
+<p class="sub">Point it at a project folder. It finds every env file, checks each one against its template, flags real env files that git is tracking, and searches every past commit for leaked secrets. It runs on your computer, so your files are never uploaded.</p>
+<div class="card shot"><img src="assets/app-screenshot.png" width="1100" height="1010" loading="lazy" alt="Envly Desktop scanning a project and showing 6 problems and 3 warnings, with a table of variables and a git history section."></div>
+<div class="grid g3">
+<div class="card"><h3>Whole folders</h3><p>Scans every env file in a project, including nested apps, and skips node_modules.</p></div>
+<div class="card"><h3>Git history</h3><p>Finds secrets that were committed and deleted later, with the commit that introduced them.</p></div>
+<div class="card"><h3>Private by design</h3><p>Shows variable names only, never values. The only network call is your license check.</p></div>
+</div>
+<p class="note">Working in a team? Commit a <code>.envly.json</code> file to your repo and everyone who scans it with Envly Desktop applies the same rules: required variables, ignored variables and paths, and env files that are allowed to be committed.</p>
+</section>
+
 <section>
 <h2>Built to be trusted with secrets.</h2>
 <p class="sub">Checking happens in your tab with plain JavaScript. There’s no backend, your values never appear in the results, and you can confirm it in your browser’s Network tab.</p>
@@ -170,28 +200,32 @@ Envly</a>
 
 <section id="pricing">
 <h2>Pay once. Keep it.</h2>
-<p class="sub">The browser checker is free forever. Pro is in development, and founding members get it at a one-time price.</p>
+<p class="sub">The web checker, command-line tool and GitHub Action are free. Pro and Team are one-time purchases for the Windows app.</p>
 <div class="grid g3">
 <div class="card plan"><h3>Free</h3><div class="price">$0</div>
-<ul><li>Compare two env files</li><li>Missing, empty and duplicate checks</li><li>Basic leak scan</li><li>Generate <code>.env.example</code></li><li>Command-line tool: <code>npx envly-cli</code></li></ul>
-<a class="btn" href="app.html">Open Envly</a></div>
-<div class="card plan hl"><h3>Pro, founding member</h3><div class="price">$19 <small>once, first 50</small></div>
-<ul><li>Everything in Free</li><li>GitHub Action<span class="tag">in development</span></li><li>Git history scan<span class="tag">planned</span></li><li>Lifetime updates</li></ul>
-<a class="btn p" data-waitlist href="#">Join the founding list</a></div>
-<div class="card plan"><h3>Team</h3><div class="price">$79 <small>once, later</small></div>
-<ul><li>Everything in Pro</li><li>Shared rules across repos<span class="tag">planned</span></li><li>Team alerts<span class="tag">planned</span></li></ul>
-<a class="btn" data-waitlist href="#">Tell me you want it</a></div>
+<ul><li>Web checker: compare two env files</li><li>Missing, empty and duplicate checks</li><li>Leak scan</li><li>Command-line tool: <code>npx envly-cli</code></li><li>GitHub Action for your pipeline</li></ul>
+<div class="acts"><a class="btn" href="app.html">Open the web checker</a></div></div>
+<div class="card plan hl"><h3>Pro <span class="tag">early price</span></h3><div class="price">$19 <small>once, first 50 buyers</small></div>
+<ul><li>Windows 10 and 11 app</li><li>Scans whole project folders, including nested apps</li><li>Compares every env file with its template</li><li>Flags real env files tracked by git</li><li>Scans every commit for leaked secrets</li><li>Shared team rules through <code>.envly.json</code></li><li>Export a report as Markdown</li><li>Works offline after you activate it</li><li>Lifetime license, free updates for version 1</li><li>One computer at a time, resettable</li></ul>
+<div class="acts"><a class="btn p" href="https://whop.com/checkout/plan_0GF0mX4GoMhLv">Get early Pro for $19</a><div class="dl"><div class="dlpill"><a class="dlmain" href="https://github.com/Benjamin3334/envly-releases/releases/latest/download/Envly-Setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.4 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.6zM11.5 12.5H21V21l-9.5-1.3z"/></svg>Download for Windows</a><span class="dlsep" aria-hidden="true"></span><button class="dlmore" type="button" aria-label="More download options" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="dlmenu" hidden><a href="https://github.com/Benjamin3334/envly-releases/releases/latest/download/Envly-Setup.exe">Installer (.exe)</a><a href="https://github.com/Benjamin3334/envly-releases/releases/latest/download/Envly-Portable.exe">Portable (.exe, no install)</a><a href="https://github.com/Benjamin3334/envly-releases/releases">All versions and release notes</a></div></div></div></div>
+<div class="card plan"><h3>Team</h3><div class="price">$79 <small>once</small></div>
+<ul><li>Everything in Pro</li><li>Up to 5 computers on one license</li><li>Everyone applies the same <code>.envly.json</code> rules</li><li>Move a license to a new computer from your Whop orders page</li><li>Cheaper than five Pro licenses ($79 instead of $195)</li></ul>
+<div class="acts"><a class="btn p" href="https://whop.com/checkout/plan_zSXwr31whqaET">Buy Team for $79</a></div></div>
 </div>
-<p class="note">Pro rises to $39 after the first 50 founding members. Pro and Team features are not available yet, and founding members get access as each one ships.</p>
+<p class="note">Pro costs $19 for the first 50 buyers, then $39. The download is free and unlocks with the license key you receive after purchase. If it doesn’t work for you, tell me and I’ll refund you.</p>
+<p class="note">Want it on Mac or Linux? <a data-waitlist href="#">Tell me here</a>.</p>
 </section>
 
 <section id="faq">
 <h2>Questions.</h2>
-<details><summary>Does Envly store or send my values?</summary><p>No. The check runs entirely in your browser, and the results show variable names only.</p></details>
-<details><summary>Does it read my code?</summary><p>Not today. It compares the two files you paste. Scanning code for variables is something I’m considering, and your feedback decides it.</p></details>
-<details><summary>Is there a command-line version?</summary><p>Yes. Run <code>npx envly-cli check</code> in any project. It’s free, open source, and never prints your values.</p></details>
+<details><summary>Does Envly Desktop upload my files?</summary><p>No. Scanning happens on your computer, and results show variable names only. The one network call is the license check, which sends your license key and an anonymous computer ID.</p></details>
+<details><summary>Windows says “Windows protected your PC.” Is that safe?</summary><p>That warning appears for apps that aren’t code-signed yet, and Envly Desktop isn’t signed at the moment. Click “More info”, then “Run anyway”. If you’d rather not, the free web checker and CLI do the basics without installing anything.</p></details>
+<details><summary>Can I use one license on two computers?</summary><p>A single license works on one computer at a time. The Team pack covers up to 5 computers. When you change computers, reset the license from your Whop orders page and activate it on the new one.</p></details>
+<details><summary>How do team rules work?</summary><p>Add a file named <code>.envly.json</code> to your repo, for example <code>{"required": ["DATABASE_URL"], "ignorePaths": ["examples/"]}</code>. Envly Desktop applies it whenever someone scans that folder, so everyone checks the same way.</p></details>
+<details><summary>Is there a Mac or Linux version?</summary><p>Not yet. The command-line tool and web checker work everywhere, and you can tell me you want a desktop version above.</p></details>
 <details><summary>How does it spot leaked secrets?</summary><p>By pattern: known key formats from services like AWS, Stripe and GitHub, plus real-looking values in secret-named variables. It can miss unusual secrets, so treat it as a safety net, not a guarantee.</p></details>
-<details><summary>Why a one-time price?</summary><p>Envly is a small local tool with no servers to run, so there’s no reason to bill you every month.</p></details>
+<details><summary>Is there a command-line version?</summary><p>Yes. Run <code>npx envly-cli check</code> in any project. It’s free, open source, and never prints your values.</p></details>
 </section>
 
 <footer><span>Envly. Built by one developer, in public.</span><span><a href="app.html">Open the app</a></span></footer>
@@ -208,6 +242,9 @@ function onS(){const y=scrollY,h=R.scrollHeight-innerHeight;bar.style.transform=
 addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});onS();
 if(!rm)document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card,.term");if(c){const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}},{passive:true});
 const cp=document.getElementById("cp");cp.onclick=async()=>{try{await navigator.clipboard.writeText("npx envly-cli check");cp.textContent="Copied"}catch(e){cp.textContent="Select and copy"}setTimeout(()=>cp.textContent="Copy",1600)};
+const close=()=>{document.querySelectorAll(".dlmenu").forEach(x=>x.hidden=true);document.querySelectorAll(".dlmore").forEach(x=>x.setAttribute("aria-expanded","false"))};
+document.querySelectorAll(".dl").forEach(w=>{const b=w.querySelector(".dlmore"),m=w.querySelector(".dlmenu");b.addEventListener("click",e=>{e.stopPropagation();const open=m.hidden;close();m.hidden=!open;b.setAttribute("aria-expanded",String(open))})});
+addEventListener("click",close);addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 </script>
 </body>
 </html>
